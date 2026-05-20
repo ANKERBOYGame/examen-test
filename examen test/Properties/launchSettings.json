@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "examen test (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "examen test (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

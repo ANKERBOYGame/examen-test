@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="examen_test.pages.inschrijfPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:examen_test.pages"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="White">
+
+
+    <Page.Resources>
+
+        <!-- Kleuren -->
+        <Color x:Key="PrimaryRed">#D62839</Color>
+        <Color x:Key="DarkBlue">#175676</Color>
+        <Color x:Key="LightBlue">#4BA3C3</Color>
+        <Color x:Key="VeryLightBlue">#CCE6F4</Color>
+
+        <SolidColorBrush x:Key="PrimaryRedBrush" Color="{StaticResource PrimaryRed}"/>
+        <SolidColorBrush x:Key="DarkBlueBrush" Color="{StaticResource DarkBlue}"/>
+        <SolidColorBrush x:Key="LightBlueBrush" Color="{StaticResource LightBlue}"/>
+        <SolidColorBrush x:Key="VeryLightBlueBrush" Color="{StaticResource VeryLightBlue}"/>
+
+        <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <!-- TextBox Style -->
+        <Style TargetType="TextBox">
+
+            <!-- Achtergrond -->
+            <Setter Property="Background" Value="#F2F2F2"/>
+
+            <!-- Tekstkleur -->
+            <Setter Property="Foreground" Value="#225D8A"/>
+
+            <!-- Placeholder kleur -->
+            <Setter Property="PlaceholderForeground" Value="#6E8CA5"/>
+
+            <!-- Border -->
+            <Setter Property="BorderBrush" Value="#D9E5EC"/>
+            <Setter Property="BorderThickness" Value="1"/>
+
+            <!-- Layout -->
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Margin" Value="0,5,0,10"/>
+
+        </Style>
+        <!-- DatePicker Style -->
+        <!-- DatePicker Style -->
+        <Style TargetType="DatePicker">
+
+            <Setter Property="Background" Value="#F2F2F2"/>
+            <Setter Property="Foreground" Value="#225D8A"/>
+            <Setter Property="BorderBrush" Value="#D9E5EC"/>
+            <Setter Property="BorderThickness" Value="5"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Margin" Value="0,5,0,10"/>
+
+        </Style>
+    </Page.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+        <Grid HorizontalAlignment="Center"
+        MaxWidth="1100"
+        Padding="40">
+
+            <StackPanel Spacing="30">
+
+                <!-- Header -->
+                <StackPanel HorizontalAlignment="Center"
+                    Spacing="10">
+
+                    <Ellipse Width="90"
+                        Height="90"
+                        Fill="{StaticResource LightBlueBrush}"/>
+
+                    <TextBlock Text="Silver Care"
+                        FontSize="42"
+                        FontWeight="Bold"
+                        Foreground="{StaticResource DarkBlueBrush}"
+                        HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Bewoner Registratie"
+                        FontSize="28"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource PrimaryRedBrush}"
+                        HorizontalAlignment="Center"/>
+
+                    <TextBlock Text="Vul onderstaande gegevens in"
+                        FontSize="16"
+                        Foreground="Gray"
+                        HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Persoonlijke gegevens -->
+                <Border Background="White"
+                CornerRadius="20"
+                BorderBrush="#EAEAEA"
+                BorderThickness="1">
+
+                    <StackPanel>
+
+                        <Border Background="{StaticResource PrimaryRedBrush}"
+                        CornerRadius="20,20,0,0"
+                        Padding="20">
+
+                            <TextBlock Text="Persoonlijke Gegevens"
+                                Style="{StaticResource SectionTitleStyle}"/>
+                        </Border>
+
+                        <Grid Padding="30"
+                        ColumnSpacing="20"
+                        RowSpacing="10">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Naam -->
+                            <StackPanel Grid.Row="0" Grid.Column="0">
+                                <TextBlock Text="Volledige naam"/>
+                                <TextBox PlaceholderText="Voer volledige naam in"/>
+                            </StackPanel>
+
+                            <!-- Geboortedatum -->
+                            <StackPanel Grid.Row="0" Grid.Column="1">
+                                <TextBlock Text="Geboortedatum"/>
+                                <DatePicker Height="45"/>
+                            </StackPanel>
+
+                            <!-- Geboorteplaats -->
+                            <StackPanel Grid.Row="1" Grid.Column="0">
+                                <TextBlock Text="Geboorteplaats"/>
+                                <TextBox PlaceholderText="Voer geboorteplaats in"/>
+                            </StackPanel>
+
+                            <!-- Telefoon -->
+                            <StackPanel Grid.Row="1" Grid.Column="1">
+                                <TextBlock Text="Telefoonnummer"/>
+                                <TextBox PlaceholderText="Voer telefoonnummer in"/>
+                            </StackPanel>
+
+                            <!-- Email -->
+                            <StackPanel Grid.Row="2" Grid.Column="0">
+                                <TextBlock Text="Emailadres"/>
+                                <TextBox PlaceholderText="Voer emailadres in"/>
+                            </StackPanel>
+
+                            <!-- Adres -->
+                            <StackPanel Grid.Row="2" Grid.Column="1">
+                                <TextBlock Text="Adres"/>
+                                <TextBox PlaceholderText="Voer adres in"/>
+                            </StackPanel>
+
+                            <!-- Postcode -->
+                            <StackPanel Grid.Row="3" Grid.Column="0">
+                                <TextBlock Text="Postcode"/>
+                                <TextBox PlaceholderText="Voer postcode in"/>
+                            </StackPanel>
+
+                            <!-- Woonplaats -->
+                            <StackPanel Grid.Row="3" Grid.Column="1">
+                                <TextBlock Text="Woonplaats"/>
+                                <TextBox PlaceholderText="Voer woonplaats in"/>
+                            </StackPanel>
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- Contactpersoon -->
+                <Border Background="White"
+                CornerRadius="20"
+                BorderBrush="#EAEAEA"
+                BorderThickness="1">
+
+                    <StackPanel>
+
+                        <Border Background="{StaticResource LightBlueBrush}"
+                        CornerRadius="20,20,0,0"
+                        Padding="20">
+
+                            <TextBlock Text="Contactpersoon"
+                                Style="{StaticResource SectionTitleStyle}"/>
+                        </Border>
+
+                        <Grid Padding="30"
+                        ColumnSpacing="20">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Grid.Column="0">
+                                <TextBlock Text="Naam contactpersoon"/>
+                                <TextBox PlaceholderText="Voer naam in"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="0" Grid.Column="1">
+                                <TextBlock Text="Relatie tot bewoner"/>
+                                <TextBox PlaceholderText="Bijv. zoon, dochter"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="0">
+                                <TextBlock Text="Telefoonnummer contactpersoon"/>
+                                <TextBox PlaceholderText="Voer telefoonnummer in"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="1">
+                                <TextBlock Text="Emailadres contactpersoon"/>
+                                <TextBox PlaceholderText="Voer emailadres in"/>
+                            </StackPanel>
+
+                            <!-- Toestemming -->
+                            <Border Grid.Row="2"
+                            Grid.ColumnSpan="2"
+                            Background="{StaticResource VeryLightBlueBrush}"
+                            CornerRadius="10"
+                            Padding="15"
+                            Margin="0,10,0,0">
+
+                                <StackPanel Orientation="Horizontal"
+                                    Spacing="10">
+
+                                    <CheckBox VerticalAlignment="Center"/>
+
+                                    <TextBlock Text="Contactpersoon mag informatie zien van de bewoner"
+                                        VerticalAlignment="Center"
+                                        FontWeight="SemiBold"
+                                        Foreground="{StaticResource DarkBlueBrush}"/>
+
+                                </StackPanel>
+
+                            </Border>
+
+                        </Grid>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- Medische info -->
+                <Border Background="White"
+                CornerRadius="20"
+                BorderBrush="#EAEAEA"
+                BorderThickness="1">
+
+                    <StackPanel>
+
+                        <Border Background="{StaticResource DarkBlueBrush}"
+                        CornerRadius="20,20,0,0"
+                        Padding="20">
+
+                            <TextBlock Text="Medische Informatie"
+                                Style="{StaticResource SectionTitleStyle}"/>
+                        </Border>
+
+                        <StackPanel Padding="30"
+                            Spacing="10">
+
+                            <TextBlock Text="Huisarts"/>
+                            <TextBox PlaceholderText="Voer naam huisarts in"/>
+
+                            <TextBlock Text="Maag informatie"/>
+                            <TextBox PlaceholderText="Voer maag informatie in"
+                                Height="100"
+                                AcceptsReturn="True"
+                                TextWrapping="Wrap"/>
+
+                            <TextBlock Text="Allergieën"/>
+                            <TextBox PlaceholderText="Voer allergieën in"
+                                Height="100"
+                                AcceptsReturn="True"
+                                TextWrapping="Wrap"/>
+
+                            <TextBlock Text="Dieetwensen"/>
+                            <TextBox PlaceholderText="Voer dieetwensen in"
+                                Height="100"
+                                AcceptsReturn="True"
+                                TextWrapping="Wrap"/>
+
+                        </StackPanel>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- Buttons -->
+                <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="20"
+                    Margin="0,10,0,30">
+
+                    <Button Content="Annuleren"
+                    Width="180"
+                    Height="50"
+                    Background="White"
+                    BorderBrush="{StaticResource DarkBlueBrush}"
+                    BorderThickness="2"
+                    Foreground="{StaticResource DarkBlueBrush}"
+                    CornerRadius="10"/>
+
+                    <Button Content="Opslaan"
+                    Width="180"
+                    Height="50"
+                    Background="{StaticResource PrimaryRedBrush}"
+                    Foreground="White"
+                    FontWeight="SemiBold"
+                    CornerRadius="10"/>
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Grid>
+
+    </ScrollViewer>
+
+</Page>
